@@ -1,0 +1,226 @@
+-- 1. 系统用户表
+CREATE TABLE `系统用户表` (
+  `用户ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `用户名` VARCHAR(50) NOT NULL,
+  `密码` VARCHAR(255) NOT NULL,
+  `用户邮箱` VARCHAR(100) DEFAULT NULL,
+  `用户手机号` VARCHAR(20) DEFAULT NULL,
+  `用户角色` VARCHAR(20) NOT NULL,
+  PRIMARY KEY (`用户ID`),
+  UNIQUE KEY `uk_用户名` (`用户名`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 2. 国家表
+CREATE TABLE `国家表` (
+  `国家代码` VARCHAR(3) NOT NULL,
+  `国家名称` VARCHAR(10) NOT NULL,
+  PRIMARY KEY (`国家代码`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 3. 港口表
+CREATE TABLE `港口表` (
+  `港口ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `港口五字码` VARCHAR(5) DEFAULT NULL,
+  `国家代码` VARCHAR(3) NOT NULL,
+  `港口英文名` VARCHAR(200) NOT NULL,
+  `港口中文名` VARCHAR(200) NOT NULL,
+  `纬度` FLOAT DEFAULT NULL,
+  `经度` FLOAT DEFAULT NULL,
+  `港口类型` TINYINT(1) DEFAULT NULL,
+  `所属省份` VARCHAR(100) DEFAULT NULL,
+  PRIMARY KEY (`港口ID`),
+  KEY `fk_港口_国家` (`国家代码`),
+  CONSTRAINT `fk_港口_国家` FOREIGN KEY (`国家代码`) REFERENCES `国家表` (`国家代码`) 
+  ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 4. 船舶表
+CREATE TABLE `船舶表` (
+  `船舶ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `船舶名称` VARCHAR(100) NOT NULL,
+  `IMO编号` INT(7) NOT NULL,
+  `船舶类型` VARCHAR(50) NOT NULL,
+  `总吨位` DECIMAL(10,2) DEFAULT NULL,
+  `船舶长度` DECIMAL(15,2) DEFAULT NULL,
+  `船舶宽度` DECIMAL(10,2) DEFAULT NULL,
+  `吃水深度` DECIMAL(10,2) DEFAULT NULL,
+  `建造年份` YEAR DEFAULT NULL,
+  `船旗国` VARCHAR(50) DEFAULT NULL,
+  `船舶状态` VARCHAR(20) NOT NULL,
+  PRIMARY KEY (`船舶ID`),
+  UNIQUE KEY `uk_IMO编号` (`IMO编号`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 5. 货物表
+CREATE TABLE `货物表` (
+  `货物ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `货物名称` VARCHAR(100) NOT NULL,
+  `货物类型` VARCHAR(50) NOT NULL,
+  `货物重量` DECIMAL(10,2) DEFAULT NULL,
+  `货物体积` DECIMAL(10,2) DEFAULT NULL,
+  PRIMARY KEY (`货物ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 6. 船员表
+CREATE TABLE `船员表` (
+  `船员ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `船员姓名` VARCHAR(50) NOT NULL,
+  `船员职位` VARCHAR(50) NOT NULL,
+  `船员证书（名称及编号）` VARCHAR(100) DEFAULT NULL,
+  `证书有效期` DATE DEFAULT NULL,
+  PRIMARY KEY (`船员ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 7. 航线表
+CREATE TABLE `航线表` (
+  `航线ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `起点港口ID` INT(10) NOT NULL,
+  `终点港口ID` INT(10) NOT NULL,
+  `航线说明` TEXT NOT NULL,
+  `航迹坐标` JSON DEFAULT NULL,
+  PRIMARY KEY (`航线ID`),
+  KEY `fk_航线_起点港口` (`起点港口ID`),
+  KEY `fk_航线_终点港口` (`终点港口ID`),
+  CONSTRAINT `fk_航线_起点港口` FOREIGN KEY (`起点港口ID`) REFERENCES `港口表` (`港口ID`) 
+  ON DELETE RESTRICT ON UPDATE CASCADE,
+  CONSTRAINT `fk_航线_终点港口` FOREIGN KEY (`终点港口ID`) REFERENCES `港口表` (`港口ID`) 
+  ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+
+
+-- 8. 船舶维护记录表
+CREATE TABLE `船舶维护记录表` (
+  `维护记录ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `所属船舶ID` INT(10) NOT NULL,
+  `维护日期` DATETIME NOT NULL,
+  `维护类型` VARCHAR(50) NOT NULL,
+  `维护详细描述` TEXT DEFAULT NULL,
+  `维护费用` DECIMAL(15,2) DEFAULT NULL,
+  PRIMARY KEY (`维护记录ID`),
+  KEY `fk_维护记录_船舶` (`所属船舶ID`),
+  CONSTRAINT `fk_维护记录_船舶` FOREIGN KEY (`所属船舶ID`) REFERENCES `船舶表` (`船舶ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 9. 船舶证书表
+CREATE TABLE `船舶证书表` (
+  `证书ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `所属船舶ID` INT(10) NOT NULL,
+  `证书类型` VARCHAR(50) NOT NULL,
+  `颁发日期` DATE NOT NULL,
+  `失效日期` DATE NOT NULL,
+  `到期提前提醒天数` INT(3) DEFAULT 30,
+  PRIMARY KEY (`证书ID`),
+  KEY `fk_证书_船舶` (`所属船舶ID`),
+  CONSTRAINT `fk_证书_船舶` FOREIGN KEY (`所属船舶ID`) REFERENCES `船舶表` (`船舶ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 10. 运输订单表
+CREATE TABLE `运输订单表` (
+  `运输订单ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `承运船舶ID` INT(10) NOT NULL,
+  `订单创建日期` DATETIME NOT NULL,
+  `发货人` VARCHAR(100) NOT NULL,
+  `收货人` VARCHAR(100) NOT NULL,
+  `运费金额` DECIMAL(15,2) DEFAULT NULL,
+  `运输状态` VARCHAR(20) NOT NULL,
+  `货物跟踪信息` TEXT DEFAULT NULL,
+  PRIMARY KEY (`运输订单ID`),
+  KEY `fk_订单_船舶` (`承运船舶ID`),
+  CONSTRAINT `fk_订单_船舶` FOREIGN KEY (`承运船舶ID`) REFERENCES `船舶表` (`船舶ID`) 
+  ON DELETE RESTRICT ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 11. 订单-货物关联表
+CREATE TABLE `订单货物关联表` (
+  `关联ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `所属运输订单ID` INT(10) NOT NULL,
+  `所属货物ID` INT(10) NOT NULL,
+  PRIMARY KEY (`关联ID`),
+  KEY `fk_关联_订单` (`所属运输订单ID`),
+  KEY `fk_关联_货物` (`所属货物ID`),
+  CONSTRAINT `fk_关联_订单` FOREIGN KEY (`所属运输订单ID`) REFERENCES `运输订单表` (`运输订单ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_关联_货物` FOREIGN KEY (`所属货物ID`) REFERENCES `货物表` (`货物ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 12. 船员排班表
+CREATE TABLE `船员排班表` (
+  `排班ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `所属船舶ID` INT(10) NOT NULL,
+  `所属船员ID` INT(10) NOT NULL,
+  `排班日期` DATE NOT NULL,
+  `班次类型` VARCHAR(20) NOT NULL,
+  PRIMARY KEY (`排班ID`),
+  KEY `fk_排班_船舶` (`所属船舶ID`),
+  KEY `fk_排班_船员` (`所属船员ID`),
+  CONSTRAINT `fk_排班_船舶` FOREIGN KEY (`所属船舶ID`) REFERENCES `船舶表` (`船舶ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_排班_船员` FOREIGN KEY (`所属船员ID`) REFERENCES `船员表` (`船员ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 13. 船员考勤表
+CREATE TABLE `船员考勤表` (
+  `考勤ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `所属船员ID` INT(10) NOT NULL,
+  `考勤日期` DATE NOT NULL,
+  `出勤状态` VARCHAR(20) NOT NULL,
+  PRIMARY KEY (`考勤ID`),
+  KEY `fk_考勤_船员` (`所属船员ID`),
+  CONSTRAINT `fk_考勤_船员` FOREIGN KEY (`所属船员ID`) REFERENCES `船员表` (`船员ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 14. 航行计划表
+CREATE TABLE `航行计划表` (
+  `航行计划ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `计划船舶ID` INT(10) NOT NULL,
+  `计划航线ID` INT(10) NOT NULL,
+  `计划出发时间` DATETIME NOT NULL,
+  `计划到达时间` DATETIME NOT NULL,
+  `实际到港时间` DATETIME DEFAULT NULL,
+  PRIMARY KEY (`航行计划ID`),
+  KEY `fk_计划_船舶` (`计划船舶ID`),
+  KEY `fk_计划_航线` (`计划航线ID`),
+  CONSTRAINT `fk_计划_船舶` FOREIGN KEY (`计划船舶ID`) REFERENCES `船舶表` (`船舶ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE,
+  CONSTRAINT `fk_计划_航线` FOREIGN KEY (`计划航线ID`) REFERENCES `航线表` (`航线ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 15. 调度指令表
+CREATE TABLE `调度指令表` (
+  `调度ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `被调度船舶ID` INT(10) NOT NULL,
+  `调度时间` DATETIME NOT NULL,
+  `调度详细说明` TEXT DEFAULT NULL,
+  PRIMARY KEY (`调度ID`),
+  KEY `fk_调度_船舶` (`被调度船舶ID`),
+  CONSTRAINT `fk_调度_船舶` FOREIGN KEY (`被调度船舶ID`) REFERENCES `船舶表` (`船舶ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 16. 业务报表表
+CREATE TABLE `业务报表表` (
+  `报表ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `报表类型` VARCHAR(50) NOT NULL,
+  `生成日期` DATE NOT NULL,
+  PRIMARY KEY (`报表ID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 17. 运营统计表
+CREATE TABLE `运营统计表` (
+  `统计ID` INT(10) NOT NULL AUTO_INCREMENT,
+  `所属报表ID` INT(10) NOT NULL,
+  `统计类型` VARCHAR(50) NOT NULL,
+  `统计日期` DATE NOT NULL,
+  `统计数值` DECIMAL(15,2) NOT NULL,
+  PRIMARY KEY (`统计ID`),
+  KEY `fk_统计_报表` (`所属报表ID`),
+  CONSTRAINT `fk_统计_报表` FOREIGN KEY (`所属报表ID`) REFERENCES `业务报表表` (`报表ID`) 
+  ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

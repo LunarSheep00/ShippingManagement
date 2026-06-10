@@ -1,0 +1,17 @@
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+*.log
+.worktrees
+
+# Environment files
+.env
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Runtime
+backend/node_modules
+frontend/node_modules

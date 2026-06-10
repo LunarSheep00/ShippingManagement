@@ -1,0 +1,20 @@
+﻿港口ID,港口五字码,国家代码,港口英文名,港口中文名,纬度,经度,港口类型,所属省份
+2001,CNYSN,CHN,Yangshan,上海-洋山,30°37'N,122°3'E,1,上海市
+2002,CNQIN,CHN,Qingdao,青岛,36°4'N,120°16'E,1,山东省
+2003,CNZOS,CHN,Zhoushan,宁波-舟山,30°0'N,122°6'E,1,浙江省
+2004,CNSNZ,CHN,Shenzhen,深圳,22°36'N,114°23'E,1,广东省
+2005,CNTNJ,CHN,Tianjin,天津,38°58'N,117°50'E,1,天津市
+2006,CNGZG,CHN,Guangzhou,广州,22°51'N,113°34'E,1,广东省
+2007,CNXMG,CHN,Xiamen,厦门,24°27'N,118°3'E,1,福建省
+2008,HKHKG,CHN,Hong Kong,中国香港,22°18'N,114°11'E,1,香港特别行政区
+2009,USLAX,USA,Los Angeles,洛杉矶,33°43'N,118°16'W,1,
+2010,USNYK,USA,New York & New Jersey,纽约,40°39'N,74°3'W,1,
+2011,JPTYO,JPN,Tokyo,东京,35°35'N,139°47'E,1,
+2012,SGSIN,SGP,Singapore,新加坡,1°15'N,103°48'E,1,
+2013,DEHAM,DEU,Hamburg,汉堡,53°32'N,9°53'E,1,
+2014,GBLON,GBR,London,伦敦,51°31'N,0°7'E,1,
+2015,FRMRS,FRA,Marseille,马赛,43°21'N,5°19'E,1,
+2016,CASDY,AUS,Sidney,悉尼,48°39'N,123°24'W,1,
+2017,NLRTM,NLD,Rotterdam,鹿特丹,52°0'N,4°0'E,1,
+2018,KRPUS,KOR,Busan,釜山,35°6'N,129°3'E,1,
+2019,CNSHG,CHN,Shanghai,上海,31°23'N,121°35'E,1,上海市
