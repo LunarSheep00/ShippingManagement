@@ -1,7 +1,5 @@
 # Shipping Visual Information System
 
-> **Shanghai Maritime University · Shipping Application Software Development Course Project**
-
 <div align="center">
   <img src="Images/系统主页.png" alt="System Dashboard" width="800"/>
   <p><em>Fig 1: System Dashboard</em></p>
@@ -9,9 +7,9 @@
 
 ## Overview
 
-Shipping Visual Information System is a comprehensive digital management platform for modern shipping enterprises. Built with **Vue 3 + TypeScript** on the frontend and **RESTful Node.js** on the backend, it adopts a **three-tier separation architecture** comprising presentation layer, service layer, and MySQL database layer. The system integrates core modules including ship档案 management, cargo transport dispatch, crew resource management, route planning & visualization, real-time trajectory tracking, and multi-dimensional statistical analysis.
+Shipping Visual Information System is a comprehensive digital management platform for modern shipping enterprises. Built with **Vue 3 + TypeScript** on the frontend and **RESTful Node.js** on the backend, it adopts a **three-tier separation architecture** comprising presentation layer, service layer, and MySQL database layer. The system integrates core modules including ship management, cargo transport dispatch, crew resource management, route planning & visualization, real-time trajectory tracking, and multi-dimensional statistical analysis.
 
-The system aims to solve problems common in traditional shipping management — information silos, data redundancy, and low query efficiency — by digitalizing the full workflow. It strictly follows national and industry standards including **GB/T 2659.1-2022**, **JT/T 470-2002**, **GB/T 7407-2024**, and **JT/T 697.6-2014**.
+The system aims to solve problems common in traditional shipping management — information silos, data redundancy, and low query efficiency — by digitalizing the full workflow. It strictly follows national and industrial standards including **GB/T 2659.1-2022**, **JT/T 470-2002**, **GB/T 7407-2024**, and **JT/T 697.6-2014**.
 
 | Core Module | Description |
 |-------------|-------------|
